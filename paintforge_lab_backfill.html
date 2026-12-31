@@ -31,8 +31,8 @@
   <label>Supabase Project URL</label>
   <input id="url" type="text" placeholder="https://yourproject.supabase.co" />
 
-  <label>Service Role Key</label>
-  <input id="key" type="password" placeholder="eyJh..." />
+  <label>Secret Key</label>
+  <input id="key" type="password" placeholder="sb_secret_..." />
 
   <button id="btn" onclick="run()">Run Backfill</button>
 
@@ -66,7 +66,7 @@ function log(msg, cls='') {
 
 async function run() {
   const url = 'https://cxpydnchumwvemvhyetm.supabase.co'
-const key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN4cHlkbmNodW13dmVtdmh5ZXRtIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MzA3OTY1OCwiZXhwIjoyMDk4NjU1NjU4fQ.qbS8GfvpbI4fjqOaqZOmRbhmoNBjpNgwmcCF3G_JX54'
+  const key = document.getElementById('key').value.trim()
   if (!url || !key) { alert('Fill in both fields.'); return }
 
   document.getElementById('btn').disabled = true

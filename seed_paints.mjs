@@ -3,7 +3,7 @@
 //
 //  Run once from your project root:
 //    SUPABASE_URL=https://xxxx.supabase.co \
-//    SUPABASE_SERVICE_KEY=eyJh... \
+//    SUPABASE_SERVICE_KEY=sb_secret_... \
 //    node seed_paints.mjs
 //
 //  Safe to re-run — uses upsert, won't duplicate rows.
@@ -14,7 +14,7 @@ import { createClient } from '@supabase/supabase-js'
 import { COLORS } from './src/data/paints.js'
 
 const SUPABASE_URL = 'https://cxpydnchumwvemvhyetm.supabase.co'
-const SUPABASE_SERVICE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN4cHlkbmNodW13dmVtdmh5ZXRtIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MzA3OTY1OCwiZXhwIjoyMDk4NjU1NjU4fQ.qbS8GfvpbI4fjqOaqZOmRbhmoNBjpNgwmcCF3G_JX54'
+const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY
 
 if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) {
   console.error('Missing env vars. Set SUPABASE_URL and SUPABASE_SERVICE_KEY.')
