@@ -325,7 +325,7 @@ export default function Inventory({ user }) {
 
   // ── Filter colors ─────────────────────────────────────────────────────────
   function filterColors(list) {
-    let r=[...list].sort((a,b)=>{ const na=parseFloat(a.id),nb=parseFloat(b.id); return(!isNaN(na)&&!isNaN(nb))?na-nb:a.id.localeCompare(b.id) })
+    let r=[...list].sort((a,b)=>{ const na=parseFloat(a.id),nb=parseFloat(b.id); return(!isNaN(na)&&!isNaN(nb))?na-nb:a.id.localeCompare(b.id,undefined,{numeric:true}) })
     if(search){ const q=search.toLowerCase(); r=r.filter(c=>c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)) }
     if(effectiveFilter==='owned')        return r.filter(c=> checked[c.id])
     if(effectiveFilter==='missing')      return r.filter(c=>!checked[c.id])
